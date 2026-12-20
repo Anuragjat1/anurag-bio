@@ -137,7 +137,7 @@ const F=BIO.firms,S=BIO.socials;
 const card=f=>`<a class="m card" href="${f.url}" target="_blank" rel="noopener"><div class="hd"><img src="${f.ico}" alt=""><div><b>${esc(f.name)}</b><small>${f.host}</small></div><span class="off">${f.off?"-"+f.off:"AJFX"}</span></div><span class="bt">Use code AJFX →</span></a>`;
 const sc=s=>`<a class="m card" href="${s.url}" target="_blank" rel="noopener"><div class="hd"><img src="${s.ico}" alt="" style="background:none;padding:0"><div><b>${s.k}</b><small>${esc(s.handle)}${s.stat?" · "+s.stat+" "+s.unit:""}</small></div></div>${s.k==="Instagram"?`<div class="ig">${BIO.igThumbs.map(u=>`<img src="${u}" alt="">`).join("")}</div>`:""}<span class="bt">${s.cta} →</span></a>`;
 const msgs=[
- ["me","yo anurag 👋 who are you?"],
+ ["me","yo 👋 who are you?"],
  ["","Hi, my name is Anurag Jat 👋"],
  ["","I've been a trader for the last 5 years 📈 and I speak for my community 🤝"],
  ["","I go live every day at 6PM 🔴"],
