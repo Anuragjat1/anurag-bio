@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anurag live · 5 Years Trading 📈</title>
+<meta name="description" content="5 Years Trading 📈 · Still Somehow Alive 💀 · Code AJFX for extra luck on prop firms 🍀👇 · 🔴 Daily Live @ 6PM">
+<meta property="og:title" content="Anurag live">
+<meta property="og:description" content="5 Years Trading 📈 · Code AJFX for extra luck on prop firms 🍀 · 🔴 Daily Live @ 6PM">
+<meta property="og:image" content="https://bio.anuragjat.com/img/avatar.webp">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { background: #fff; color: #000; font-family: "Inter", ui-sans-serif, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+  img { display: block; }
+
+  .page { display: flex; flex-direction: column; width: 428px; max-width: 100%; margin: 0 auto; padding: 48px 24px 64px; }
+
+  /* profile */
+  .profile { animation: fade .5s ease both; }
+  .avatar { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; }
+  .name { margin: 24px 0 0 8px; font-size: 32px; font-weight: 700; letter-spacing: -.4px; line-height: 1.2; }
+  .bio { margin: 12px 0 0 8px; font-size: 16px; line-height: 28px; color: #565656; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+  /* grid */
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-top: 48px; grid-auto-flow: row dense; }
+  .sec { grid-column: 1 / -1; font-size: 18px; font-weight: 600; line-height: 27px; padding-left: 24px; margin-bottom: -4px; }
+
+  .card { position: relative; display: block; aspect-ratio: 1; border-radius: 24px; background: #fff; isolation: isolate;
+          box-shadow: 0 2px 4px rgba(0,0,0,.04), inset 0 0 0 1px rgba(0,0,0,.08); overflow: hidden;
+          transition: transform .2s ease, box-shadow .2s ease; animation: fade .5s ease both; }
+  .card:hover { transform: scale(1.02); box-shadow: 0 6px 16px rgba(0,0,0,.07), inset 0 0 0 1px rgba(0,0,0,.08); }
+  .card:active { transform: scale(.98); }
+  .card.w2 { grid-column: span 2; aspect-ratio: auto; }
+  .card.w2::before { content: ""; display: block; padding-top: calc(50% - 12px); }
+  .card.big { grid-column: span 2; aspect-ratio: 1; }
+  /* the soft brand tint: the card's own icon stretched way up, at 10% */
+  .tint { position: absolute; inset: 0; z-index: -1; opacity: .1; border-radius: inherit; }
+  .in { position: absolute; inset: 24px; display: flex; flex-direction: column; align-items: flex-start; }
+  .card.w2 .in { right: auto; width: calc(50% - 36px); }
+
+  .ico { position: relative; width: 40px; height: 40px; border-radius: 10px; flex: none; box-shadow: 0 1px 2px rgba(0,0,0,.1); overflow: hidden; background: #fff; display: grid; place-items: center; }
+  .ico::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(0,0,0,.06); }
+  .ico img { width: 40px; height: 40px; object-fit: cover; }
+  .ico.fav img { width: 24px; height: 24px; object-fit: contain; }
+
+  .t { margin-top: 8px; font-size: 14px; line-height: 20px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .s { margin-top: 2px; font-size: 12px; line-height: 16px; opacity: .6; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .btn { margin-top: 13px; padding: 6px 12px; border-radius: 8px; font-size: 12px; line-height: 16px; color: #fff; white-space: nowrap; }
+
+  .shot { position: absolute; left: 24px; right: 24px; bottom: 24px; aspect-ratio: 2.05; border-radius: 10px; overflow: hidden; }
+  .shot img { width: 100%; height: 100%; object-fit: cover; }
+  .shot::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(0,0,0,.06); }
+
+  .thumbs { position: absolute; top: 24px; right: 24px; bottom: 24px; aspect-ratio: 1; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .thumbs img { width: 100%; height: 100%; min-height: 0; object-fit: cover; border-radius: 8px; background: rgba(0,0,0,.2); }
+
+  .in > * { flex: none; }
+  @media (max-width: 480px) { .in { inset: 18px; } .card.w2 .in { width: calc(50% - 26px); } .btn { margin-top: 8px; } .thumbs { top: 18px; right: 18px; bottom: 18px; } .shot { left: 18px; right: 18px; bottom: 18px; } }
+  @keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+  /* desktop: profile left, bento grid right (same as the original) */
+  @media (min-width: 1280px) {
+    .page { flex-direction: row; align-items: flex-start; width: 100%; max-width: 1728px; padding: 64px 56px 64px 64px; }
+    .profile { position: sticky; top: 64px; flex: 1; min-width: 0; padding-right: 40px; }
+    .avatar { width: 184px; height: 184px; }
+    .name { margin-top: 32px; font-size: 44px; }
+    .bio { font-size: 20px; line-height: 28px; }
+    .grid { flex: none; width: 820px; grid-template-columns: repeat(4, 175px); gap: 40px; margin: 0 0 0 auto; }
+    .sec { margin-bottom: -15px; padding-top: 20px; }
+    .card.w2::before { padding-top: calc(50% - 20px); }
+    .grid { grid-auto-flow: row; }
+    .card[data-p="0"] { grid-column: 1 / 3; grid-row: 2 / 4; }
+    .card[data-p="1"] { grid-column: 3; grid-row: 2; }
+    .card[data-p="2"] { grid-column: 4; grid-row: 2; }
+    .card[data-p="3"] { grid-column: 3; grid-row: 3; }
+    .card[data-p="4"] { grid-column: 4; grid-row: 3; }
+    .card[data-p="5"] { grid-column: 1; grid-row: 4; }
+    .card[data-p="6"] { grid-column: 2 / 4; grid-row: 4; }
+    .card[data-p="7"] { grid-column: 4; grid-row: 4; }
+    .card[data-p="8"] { grid-column: 1; grid-row: 5; }
+    .card[data-p="9"] { grid-column: 2; grid-row: 5; }
+  }
+  @media (max-width: 400px) { .grid { gap: 16px; } .card.w2::before { padding-top: calc(50% - 8px); } .in { inset: 18px; } .thumbs { top: 18px; right: 18px; bottom: 18px; } .card.w2 .in { width: calc(50% - 26px); } .shot { left: 18px; right: 18px; bottom: 18px; } }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <section class="profile">
+    <img class="avatar" src="img/avatar.webp" alt="Anurag live" width="184" height="184">
+    <h1 class="name">Anurag live</h1>
+    <div class="bio">5 Years Trading 📈
+Still Somehow Alive 💀
+Code AJFX for extra luck on prop firms 🍀👇
+🔴 Daily Live @ 6PM</div>
+  </section>
+
+  <section class="grid">
+    <h2 class="sec">Prop firm discounts · code AJFX</h2>
+
+    <a class="card big" data-p="0" href="https://nextlevelfunded.com/?code=AJFX" target="_blank" rel="noopener">
+      <span class="tint" style="background:#000"></span>
+      <div class="in">
+        <span class="ico"><img src="img/nlf.png" alt=""></span>
+        <span class="t">Next Level Funded — 55% off</span>
+        <span class="s">nextlevelfunded.com</span>
+      </div>
+      <span class="shot"><img src="img/nlf-preview.webp" alt="Next Level Funded website"></span>
+    </a>
+
+    <a class="card" data-p="1" href="https://app.fundingpips.com/register?referral_code=AJFX" target="_blank" rel="noopener">
+      <span class="tint" style="background:#000"></span>
+      <div class="in">
+        <span class="ico fav"><img src="img/fp.svg" alt=""></span>
+        <span class="t">Funding Pips — 23% off</span>
+        <span class="s">app.fundingpips.com</span>
+      </div>
+    </a>
+
+    <a class="card" data-p="2" href="https://fundedtradermarkets.com/ref/anuragjat" target="_blank" rel="noopener">
+      <span class="tint" style="background:#19c3e6"></span>
+      <div class="in">
+        <span class="ico fav"><img src="img/ftm.png" alt=""></span>
+        <span class="t">Funded Trader Markets — up to 75% off</span>
+        <span class="s">fundedtradermarkets.com</span>
+      </div>
+    </a>
+
+    <a class="card" data-p="3" href="https://fundednext.com/?fpr=AJFX" target="_blank" rel="noopener">
+      <span class="tint" style="background:#fff"></span>
+      <div class="in">
+        <span class="ico"><img src="img/fn.png" alt=""></span>
+        <span class="t">Funded Next — code AJFX</span>
+        <span class="s">fundednext.com</span>
+      </div>
+    </a>
+
+    <a class="card" data-p="4" href="https://blueguardian.com/?afmc=ajfx" target="_blank" rel="noopener">
+      <span class="tint" style="background:#1d2d52"></span>
+      <div class="in">
+        <span class="ico fav"><img src="img/bg.png" alt=""></span>
+        <span class="t">Blue Guardian — 40% off</span>
+        <span class="s">blueguardian.com</span>
+      </div>
+    </a>
+
+    <a class="card" data-p="5" href="https://discord.gg/mJKdh3bvYn" target="_blank" rel="noopener">
+      <span class="tint" style="background:#5865f2"></span>
+      <div class="in">
+        <span class="ico"><img src="img/discord.svg" alt=""></span>
+        <span class="t">Forex Anurag</span>
+        <span class="s">discord.gg</span>
+        <span class="btn" style="background:#5865f2">Join Server 714</span>
+      </div>
+    </a>
+
+    <a class="card w2" data-p="6" href="https://instagram.com/anuragxlive_" target="_blank" rel="noopener">
+      <span class="tint" style="background:#8a3ab9"></span>
+      <div class="in">
+        <span class="ico"><img src="img/instagram.svg" alt=""></span>
+        <span class="t">Anurag live</span>
+        <span class="s">instagram.com</span>
+        <span class="btn" style="background:#3797f0">Follow 1.5K</span>
+      </div>
+      <span class="thumbs"><img src="img/ig1.jpg" alt=""><img src="img/ig2.jpg" alt=""><img src="img/ig3.jpg" alt=""><img src="img/ig4.jpg" alt=""></span>
+    </a>
+
+    <a class="card" data-p="7" href="https://youtube.com/@anuragjat18" target="_blank" rel="noopener">
+      <span class="tint" style="background:#ff0000"></span>
+      <div class="in">
+        <span class="ico"><img src="img/youtube.svg" alt=""></span>
+        <span class="t">Anurag Jat</span>
+        <span class="s">youtube.com</span>
+        <span class="btn" style="background:#ff0000">Subscribe 2.73K</span>
+      </div>
+    </a>
+
+    <a class="card" data-p="8" href="https://t.me/forexanurag" target="_blank" rel="noopener">
+      <span class="tint" style="background:#2aabee"></span>
+      <div class="in">
+        <span class="ico"><img src="img/telegram.svg" alt=""></span>
+        <span class="t">Forex Anurag</span>
+        <span class="s">t.me</span>
+      </div>
+    </a>
+
+    <a class="card" data-p="9" href="https://x.com/anuragjat_18" target="_blank" rel="noopener">
+      <span class="tint" style="background:#000"></span>
+      <div class="in">
+        <span class="ico"><img src="img/x.svg" alt=""></span>
+        <span class="t">anurag jat</span>
+        <span class="s" title="19yo trader 📈 Gold &amp; Nasdaq enjoyer 💀 5 years in the markets AJFX for extra luck 🍀">19yo trader 📈 Gold &amp; Nasdaq enjoyer 💀 5 years in the markets · AJFX for extra luck 🍀</span>
+        <span class="btn" style="background:#000">Follow 179</span>
+      </div>
+    </a>
+  </section>
+</main>
+</body>
+</html>
