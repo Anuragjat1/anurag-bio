@@ -8,7 +8,7 @@
 <meta property="og:image" content="https://bio.anuragjat.com/img/avatar.webp">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="favicon.png">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Anton&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:"Inter",sans-serif;background:#0b0b0f;color:#fff;min-height:100vh;display:flex;justify-content:center;
@@ -16,7 +16,49 @@ body{font-family:"Inter",sans-serif;background:#0b0b0f;color:#fff;min-height:100
 a{color:inherit;text-decoration:none}
 .phone{width:440px;max-width:100%;min-height:100vh;background:#000;display:flex;flex-direction:column;border-left:1px solid #1d1d22;border-right:1px solid #1d1d22}
 .top{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:12px;padding:14px 16px;background:rgba(0,0,0,.85);backdrop-filter:blur(12px);border-bottom:1px solid #1d1d22}
-.top img{width:42px;height:42px;border-radius:50%;object-fit:cover;outline:2px solid #ff3b5c;outline-offset:2px}
+.ring{flex:none;width:48px;height:48px;border-radius:50%;padding:2.5px;background:conic-gradient(#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5,#feda75);border:0;cursor:pointer;animation:rg 4s linear infinite}
+.ring.seen{background:#3a3a3e;animation:none}
+.ring img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:2.5px solid #000;display:block}
+@keyframes rg{50%{filter:hue-rotate(40deg)}}
+.storytip{align-self:center;display:flex;align-items:center;gap:10px;background:#161618;border:1px solid #2a2a2e;border-radius:16px;padding:8px 14px 8px 8px;margin-bottom:8px;cursor:pointer;color:#fff;font:inherit;font-size:13px}
+.storytip .ring{width:38px;height:38px}
+.storytip b{display:block;font-size:13px}.storytip small{color:#8e8e93;font-size:11px}
+/* story viewer */
+.sv{position:fixed;inset:0;z-index:10;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center}
+.sv.on{display:flex}
+.st{position:relative;width:min(420px,100vw);height:min(760px,100dvh);border-radius:14px;overflow:hidden;background:#111;user-select:none}
+.bars{position:absolute;top:10px;left:10px;right:10px;display:flex;gap:4px;z-index:3}
+.bars i{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.3);overflow:hidden}
+.bars i b{display:block;height:100%;width:0;background:#fff}
+.sh{position:absolute;top:22px;left:12px;right:12px;display:flex;align-items:center;gap:10px;z-index:3;font-size:14px}
+.sh img{width:32px;height:32px;border-radius:50%;object-fit:cover}.sh small{color:#ccc;font-size:12px}
+.sh button{margin-left:auto;background:none;border:0;color:#fff;font-size:28px;line-height:1;cursor:pointer;padding:4px 8px}
+.sl{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:80px 26px 110px}
+.sl.on{display:flex}
+.s1{background:radial-gradient(70% 50% at 50% 30%,#1f6b45,transparent 70%),linear-gradient(170deg,#0a1f17,#050807 70%)}
+.s1 .lg{width:76px;height:76px;border-radius:18px;background:#fff;padding:10px;object-fit:contain;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.s1 .eb{margin-top:22px;font-size:13px;letter-spacing:3px;color:#7dffb5;font-weight:700}
+.s1 h2{font-size:34px;line-height:1.1;margin-top:10px;font-weight:700}
+.s1 .pr{margin-top:18px;display:flex;align-items:baseline;gap:10px;justify-content:center}
+.s1 .pr b{font-size:92px;font-weight:700;line-height:1;color:#fff;text-shadow:0 0 0 #000}
+.s1 .pr s{color:#8e8e93;font-size:22px}
+.s1 .cd{margin-top:22px;border:2px dashed #7dffb5;border-radius:14px;padding:10px 22px;font-size:14px}
+.s1 .cd b{display:block;font-size:30px;letter-spacing:6px;color:#7dffb5}
+.s2{background:#0b0b0f}
+.s2 .shot{width:100%;border-radius:12px;box-shadow:0 10px 40px rgba(0,0,0,.6)}
+.s2 h2{font-size:26px;margin-top:22px;line-height:1.2}.s2 p{color:#a0a0a8;margin-top:8px;font-size:15px}
+.s3{padding:74px 14px 100px;justify-content:space-between;background-size:cover;background-position:center}
+.s3 .mi{display:none;width:calc(100% + 28px);margin:0 -14px;aspect-ratio:16/10;object-fit:cover;border-top:3px solid #fff;border-bottom:3px solid #fff}
+.s3.img{background:#000!important;justify-content:center;gap:22px}
+.s3.img .mi{display:block}
+.s3>div,.s3 .mt{position:relative;z-index:1}
+.s3 .mt{font:400 34px/1.1 "Anton",Impact,sans-serif;text-transform:uppercase;color:#fff;letter-spacing:.5px;
+ -webkit-text-stroke:1.5px #000;paint-order:stroke fill;text-shadow:3px 3px 0 #000,-2px 2px 0 #000,2px -2px 0 #000,-2px -2px 0 #000}
+.s3 .em{position:relative;z-index:1;font-size:140px;line-height:1}
+.s3.img .em{display:none}
+.s3 .tagd{display:inline-block;font:600 11px "Inter";letter-spacing:2px;color:#fff;background:rgba(0,0,0,.55);padding:5px 10px;border-radius:99px;margin-bottom:8px}
+.cta{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);z-index:4;background:#fff;color:#000;font-weight:700;font-size:15px;padding:13px 24px;border-radius:99px;white-space:nowrap;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.tap{position:absolute;top:70px;bottom:90px;width:35%;z-index:2;background:none;border:0;cursor:pointer}.tap.l{left:0}.tap.r{right:0;width:65%}
 .top b{font-size:16px;display:block}.top small{font-size:12px;color:#8e8e93}
 .top .lv{margin-left:auto;font-size:11px;font-weight:700;background:#ff3b5c;padding:5px 9px;border-radius:6px}
 .feed{flex:1;padding:22px 14px 120px;display:flex;flex-direction:column;gap:6px}
@@ -41,9 +83,18 @@ a{color:inherit;text-decoration:none}
 .bar a:hover{border-color:#7b3fe4}
 </style></head><body>
 <div class="phone">
-  <div class="top"><img src="img/avatar.webp" alt=""><div><b>Anurag live</b><small id="st">Active now</small></div><span class="lv" id="lv">LIVE 6PM</span></div>
-  <div class="feed" id="feed"><div class="day">Today</div></div>
+  <div class="top"><button class="ring" id="ring1" aria-label="Watch my story"><img src="img/avatar.webp" alt=""></button><div><b>Anurag live</b><small id="st">Active now</small></div><span class="lv" id="lv">LIVE 6PM</span></div>
+  <div class="feed" id="feed"><button class="storytip" id="tip"><span class="ring" id="ring2"><img src="img/avatar.webp" alt=""></span><span><b>Watch my story 👀</b><small>Cheapest 10K account · $9</small></span></button><div class="day">Today</div></div>
   <div class="bar" id="bar"></div>
+<div class="sv" id="sv" role="dialog" aria-label="Story"><div class="st">
+  <div class="bars"><i><b></b></i><i><b></b></i><i><b></b></i></div>
+  <div class="sh"><img src="img/avatar.webp" alt=""><div><b>Anurag live</b> <small>now</small></div><button id="svx" aria-label="Close">×</button></div>
+  <div class="sl s1"><img class="lg" src="img/nlf.png" alt=""><div class="eb">NEXT LEVEL FUNDED</div><h2>Cheapest 10K<br>account 🤯</h2><div class="pr"><b>$9</b></div><div class="cd">use code<b>AJFX</b></div></div>
+  <div class="sl s2"><img class="shot" src="img/nlf-preview.webp" alt="Next Level Funded website"><h2>10K challenge for just $9 💸</h2><p>Code AJFX at checkout · nextlevelfunded.com</p></div>
+  <div class="sl s3" id="s3"><div><div class="tagd" id="s3d"></div><div class="mt" id="s3t"></div></div><div class="em" id="s3e"></div><img class="mi" id="s3i" alt=""><div class="mt" id="s3b"></div></div>
+  <button class="tap l" id="tl" aria-label="Previous"></button><button class="tap r" id="tr" aria-label="Next"></button>
+  <a class="cta" id="scta" href="https://nextlevelfunded.com/?code=AJFX" target="_blank" rel="noopener">Get it for $9 →</a>
+</div></div>
 </div>
 <script>
 // shared content for all design options
@@ -87,7 +138,8 @@ const card=f=>`<a class="m card" href="${f.url}" target="_blank" rel="noopener">
 const sc=s=>`<a class="m card" href="${s.url}" target="_blank" rel="noopener"><div class="hd"><img src="${s.ico}" alt="" style="background:none;padding:0"><div><b>${s.k}</b><small>${esc(s.handle)}${s.stat?" · "+s.stat+" "+s.unit:""}</small></div></div>${s.k==="Instagram"?`<div class="ig">${BIO.igThumbs.map(u=>`<img src="${u}" alt="">`).join("")}</div>`:""}<span class="bt">${s.cta} →</span></a>`;
 const msgs=[
  ["me","yo anurag 👋 who are you?"],
- ["","5 years trading 📈 still somehow alive 💀"],
+ ["","Hi, my name is Anurag Jat 👋"],
+ ["","I've been a trader for the last 5 years 📈 and I speak for my community 🤝"],
  ["","I go live every day at 6PM 🔴"],
  ["me","bro I need a prop firm challenge, any discount?"],
  ["","say less. code <b>AJFX</b> works on all of these 🍀👇"],
@@ -103,5 +155,28 @@ let i=0;function next(){if(i>=msgs.length)return;const [w,t]=msgs[i++];
  if(w===""&&!reduce){feed.appendChild(ty);setTimeout(put,650)}else put()}
 next();
 bar.innerHTML=`<a href="${F[0].url}" target="_blank" rel="noopener">💸 Discounts</a>`+S.map(s=>`<a href="${s.url}" target="_blank" rel="noopener">${s.k}</a>`).join("");
+// funny story of the day: changes every day (IST), cycles through all 7
+const MEMES=[
+ {t:"Aaj tera bhi loss hua na saale?",b:"Chal koi na, kal phir se 😭",e:"💀",bg:"#5b0f14"},
+ {t:"Aaj toh profit banaya hi hoga...",b:"Hai na? ...hai na??",e:"🙂",bg:"#7a5a00"},
+ {t:"Aaj toh funded account blow nahi kiya na?",b:"Sach sach batana bhai",e:"👀",bg:"#0f3d5b"},
+ {t:"Stop loss lagaya tha?",b:"Nahi na? Mujhe pata tha",e:"🤦",bg:"#4a1a6b"},
+ {t:"Gold ne aaj phir dhoka diya kya?",b:"Mere saath bhi 💔",e:"🥇",bg:"#8a5a00"},
+ {t:"Mummy: beta kya karta hai?",b:"Me: paise dubane ka full-time kaam",e:"🫠",bg:"#0d5b3d"},
+ {t:"Revenge trade mat lena...",b:"Le liya na? 6 baje live aa, saath mein royenge",e:"😈",bg:"#6b0f3d"},
+];
+const DAY=Math.floor((Date.now()+5.5*3600e3)/864e5), MI=DAY%MEMES.length, M=MEMES[MI];
+function setMeme(i){const M=MEMES[i];s3t.textContent=M.t;s3e.textContent=M.e;s3b.textContent=M.b;s3.style.background=M.bg;s3d.textContent="Aaj ka meme · "+(i+1)+"/7";
+ s3.classList.remove("img");s3i.onload=()=>s3.classList.add("img");s3i.onerror=()=>{};s3i.src="img/memes/"+(i+1)+".jpg"}
+setMeme(MI);
+const CTAS=["Get it for $9 →","Get it for $9 →","Naya account sirf $9 mein →"];
+// story viewer
+const SL=[...sv.querySelectorAll(".sl")],BR=[...sv.querySelectorAll(".bars b")],DUR=5000;let si=0,t0=0,raf=0;
+function show(i){if(i<0)i=0;if(i>=SL.length){closeS();return}si=i;scta.textContent=CTAS[i]||CTAS[0];SL.forEach((e,k)=>e.classList.toggle("on",k===i));BR.forEach((b,k)=>b.style.width=k<i?"100%":"0");t0=performance.now()}
+function loop(t){const p=Math.min(1,(t-t0)/DUR);BR[si].style.width=p*100+"%";if(p>=1)show(si+1);if(sv.classList.contains("on"))raf=requestAnimationFrame(loop)}
+function openS(){sv.classList.add("on");show(0);cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);ring1.classList.add("seen");ring2.classList.add("seen")}
+function closeS(){sv.classList.remove("on");cancelAnimationFrame(raf)}
+ring1.onclick=tip.onclick=openS;svx.onclick=closeS;tl.onclick=()=>show(si-1);tr.onclick=()=>show(si+1);
+sv.onclick=e=>{if(e.target===sv)closeS()};addEventListener("keydown",e=>{if(!sv.classList.contains("on"))return;if(e.key==="Escape")closeS();if(e.key==="ArrowRight")show(si+1);if(e.key==="ArrowLeft")show(si-1)});
 const tick=()=>{const l=liveStatus();lv.textContent=l.live?"● LIVE NOW":"LIVE IN "+l.text};tick();setInterval(tick,1000);
 </script></body></html>
