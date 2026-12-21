@@ -2,9 +2,9 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Anurag live · 5 Years Trading 📈</title>
-<meta name="description" content="5 Years Trading 📈 · Still Somehow Alive 💀 · Code AJFX for extra luck on prop firms 🍀👇 · 🔴 Daily Live @ 6PM">
+<meta name="description" content="5 Years Trading 📈 · Still Somehow Alive 💀 · Code AJFX for extra luck on prop firms 🍀👇 · 🔴 Daily Live @ 7PM">
 <meta property="og:title" content="Anurag live">
-<meta property="og:description" content="5 Years Trading 📈 · Code AJFX for extra luck on prop firms 🍀 · 🔴 Daily Live @ 6PM">
+<meta property="og:description" content="5 Years Trading 📈 · Code AJFX for extra luck on prop firms 🍀 · 🔴 Daily Live @ 7PM">
 <meta property="og:image" content="https://bio.anuragjat.com/img/avatar.webp">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="favicon.png">
@@ -83,7 +83,7 @@ a{color:inherit;text-decoration:none}
 .bar a:hover{border-color:#7b3fe4}
 </style></head><body>
 <div class="phone">
-  <div class="top"><button class="ring" id="ring1" aria-label="Watch my story"><img src="img/avatar.webp" alt=""></button><div><b>Anurag live</b><small id="st">Active now</small></div><span class="lv" id="lv">LIVE 6PM</span></div>
+  <div class="top"><button class="ring" id="ring1" aria-label="Watch my story"><img src="img/avatar.webp" alt=""></button><div><b>Anurag live</b><small id="st">Active now</small></div><span class="lv" id="lv">LIVE 7PM</span></div>
   <div class="feed" id="feed"><button class="storytip" id="tip"><span class="ring" id="ring2"><img src="img/avatar.webp" alt=""></span><span><b>Watch my story 👀</b><small>Cheapest 10K account · $9</small></span></button><div class="day">Today</div></div>
   <div class="bar" id="bar"></div>
 <div class="sv" id="sv" role="dialog" aria-label="Story"><div class="st">
@@ -100,7 +100,7 @@ a{color:inherit;text-decoration:none}
 // shared content for all design options
 const BIO = {
   name: "Anurag live",
-  lines: ["5 Years Trading 📈", "Still Somehow Alive 💀", "Code AJFX for extra luck on prop firms 🍀👇", "🔴 Daily Live @ 6PM"],
+  lines: ["5 Years Trading 📈", "Still Somehow Alive 💀", "Code AJFX for extra luck on prop firms 🍀👇", "🔴 Daily Live @ 7PM"],
   firms: [
     { k: "NLF",  name: "Next Level Funded",      off: "55%",  pre: "",       url: "https://nextlevelfunded.com/?code=AJFX", host: "nextlevelfunded.com", ico: "img/nlf.png", c: "#111" },
     { k: "FTM",  name: "Funded Trader Markets",  off: "75%",  pre: "up to ", url: "https://fundedtradermarkets.com/ref/anuragjat", host: "fundedtradermarkets.com", ico: "img/ftm.png", c: "#19c3e6" },
@@ -118,14 +118,14 @@ const BIO = {
   igThumbs: ["img/ig1.jpg", "img/ig2.jpg", "img/ig3.jpg", "img/ig4.jpg"],
 };
 
-// time left until the daily 6 PM IST live (live window 18:00–20:00 IST)
+// time left until the daily 7 PM IST live (live window 19:00–21:00 IST)
 function liveStatus() {
   const now = Date.now();
   const ist = new Date(now + 5.5 * 3600e3);              // IST wall clock in UTC fields
   const h = ist.getUTCHours() + ist.getUTCMinutes() / 60;
-  if (h >= 18 && h < 20) return { live: true, text: "LIVE NOW" };
-  const t = new Date(ist); t.setUTCHours(18, 0, 0, 0);
-  if (h >= 20) t.setUTCDate(t.getUTCDate() + 1);
+  if (h >= 19 && h < 21) return { live: true, text: "LIVE NOW" };
+  const t = new Date(ist); t.setUTCHours(19, 0, 0, 0);
+  if (h >= 21) t.setUTCDate(t.getUTCDate() + 1);
   let s = Math.max(0, Math.floor((t - ist) / 1000));
   const p = n => String(n).padStart(2, "0");
   return { live: false, text: `${p(Math.floor(s / 3600))}:${p(Math.floor(s % 3600 / 60))}:${p(s % 60)}`, s };
@@ -140,7 +140,7 @@ const msgs=[
  ["me","yo 👋 who are you?"],
  ["","Hi, my name is Anurag Jat 👋"],
  ["","I've been a trader for the last 5 years 📈 and I speak for my community 🤝"],
- ["","I go live every day at 6PM 🔴"],
+ ["","I go live every day at 7PM 🔴"],
  ["me","bro I need a prop firm challenge, any discount?"],
  ["","say less. code <b>AJFX</b> works on all of these 🍀👇"],
  ...F.map(f=>["html",card(f)]),
@@ -163,7 +163,7 @@ const MEMES=[
  {t:"Stop loss lagaya tha?",b:"Nahi na? Mujhe pata tha",e:"🤦",bg:"#4a1a6b"},
  {t:"Gold ne aaj phir dhoka diya kya?",b:"Mere saath bhi 💔",e:"🥇",bg:"#8a5a00"},
  {t:"Mummy: beta kya karta hai?",b:"Me: paise dubane ka full-time kaam",e:"🫠",bg:"#0d5b3d"},
- {t:"Revenge trade mat lena...",b:"Le liya na? 6 baje live aa, saath mein royenge",e:"😈",bg:"#6b0f3d"},
+ {t:"Revenge trade mat lena...",b:"Le liya na? 7 baje live aa, saath mein royenge",e:"😈",bg:"#6b0f3d"},
 ];
 const DAY=Math.floor((Date.now()+5.5*3600e3)/864e5), MI=DAY%MEMES.length, M=MEMES[MI];
 function setMeme(i){const M=MEMES[i];s3t.textContent=M.t;s3e.textContent=M.e;s3b.textContent=M.b;s3.style.background=M.bg;s3d.textContent="Aaj ka meme · "+(i+1)+"/7";
