@@ -93,7 +93,7 @@ a{color:inherit;text-decoration:none}
   <div class="sl s2"><img class="shot" src="img/nlf-preview.webp" alt="Next Level Funded website"><h2>10K challenge for just $9 💸</h2><p>Code AJFX at checkout · nextlevelfunded.com</p></div>
   <div class="sl s3" id="s3"><div><div class="tagd" id="s3d"></div><div class="mt" id="s3t"></div></div><div class="em" id="s3e"></div><img class="mi" id="s3i" alt=""><div class="mt" id="s3b"></div></div>
   <button class="tap l" id="tl" aria-label="Previous"></button><button class="tap r" id="tr" aria-label="Next"></button>
-  <a class="cta" id="scta" href="https://nextlevelfunded.com/?code=AJFX" target="_blank" rel="noopener">Get it for $9 →</a>
+  <a class="cta" id="scta" data-k="NLF" href="https://nextlevelfunded.com/?code=AJFX" target="_blank" rel="noopener">Get it for $9 →</a>
 </div></div>
 </div>
 <script>
@@ -134,8 +134,8 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;",
 </script>
 <script>
 const F=BIO.firms,S=BIO.socials;
-const card=f=>`<a class="m card" href="${f.url}" target="_blank" rel="noopener"><div class="hd"><img src="${f.ico}" alt=""><div><b>${esc(f.name)}</b><small>${f.host}</small></div><span class="off">${f.off?"-"+f.off:"AJFX"}</span></div><span class="bt">Use code AJFX →</span></a>`;
-const sc=s=>`<a class="m card" href="${s.url}" target="_blank" rel="noopener"><div class="hd"><img src="${s.ico}" alt="" style="background:none;padding:0"><div><b>${s.k}</b><small>${esc(s.handle)}${s.stat?" · "+s.stat+" "+s.unit:""}</small></div></div>${s.k==="Instagram"?`<div class="ig">${BIO.igThumbs.map(u=>`<img src="${u}" alt="">`).join("")}</div>`:""}<span class="bt">${s.cta} →</span></a>`;
+const card=f=>`<a class="m card" data-k="${f.k}" href="${f.url}" target="_blank" rel="noopener"><div class="hd"><img src="${f.ico}" alt=""><div><b>${esc(f.name)}</b><small>${f.host}</small></div><span class="off">${f.off?"-"+f.off:"AJFX"}</span></div><span class="bt">Use code AJFX →</span></a>`;
+const sc=s=>`<a class="m card" data-k="${s.k}" href="${s.url}" target="_blank" rel="noopener"><div class="hd"><img src="${s.ico}" alt="" style="background:none;padding:0"><div><b>${s.k}</b><small>${esc(s.handle)}${s.stat?" · "+s.stat+" "+s.unit:""}</small></div></div>${s.k==="Instagram"?`<div class="ig">${BIO.igThumbs.map(u=>`<img src="${u}" alt="">`).join("")}</div>`:""}<span class="bt">${s.cta} →</span></a>`;
 const msgs=[
  ["me","yo 👋 who are you?"],
  ["","Hi, my name is Anurag Jat 👋"],
@@ -153,8 +153,20 @@ let i=0;function next(){if(i>=msgs.length)return;const [w,t]=msgs[i++];
  const ty=document.createElement("div");ty.className="typing";ty.innerHTML="<i></i><i></i><i></i>";
  const put=()=>{ty.remove();const d=document.createElement("div");d.innerHTML=w==="html"?t:`<div class="m ${w}">${t}</div>`;const el=d.firstElementChild;feed.appendChild(el);requestAnimationFrame(()=>el.classList.add("show"));setTimeout(next,reduce?0:w==="html"?260:520)};
  if(w===""&&!reduce){feed.appendChild(ty);setTimeout(put,650)}else put()}
+// anonymous stats for the AJFX admin page (no names, emails or IPs): visits, story views, link clicks
+function track(e,k="",src=""){try{
+ if(/^(localhost|127\.)/.test(location.hostname)&&!/[?&]track=1/.test(location.search))return;
+ let v=null;try{v=localStorage.getItem("ajb_v");if(!v){v=(Date.now().toString(36)+Math.random().toString(36).slice(2,8)).slice(-12);localStorage.setItem("ajb_v",v)}}catch(_){v=v||Math.random().toString(36).slice(2,12).padEnd(8,"0")}
+ const id=[...crypto.getRandomValues(new Uint8Array(10))].map(b=>b.toString(16).padStart(2,"0")).join("");
+ const P="projects/ajfx-rewards/databases/(default)/documents";
+ fetch("https://firestore.googleapis.com/v1/"+P+":commit?key=AIzaSyD21sDFkviAhLISbsVuaX4Ghys_Lh_07xw",{method:"POST",keepalive:true,headers:{"Content-Type":"application/json"},
+  body:JSON.stringify({writes:[{update:{name:P+"/bioEvents/"+id,fields:{e:{stringValue:e},k:{stringValue:String(k).slice(0,24)},s:{stringValue:src},v:{stringValue:v},m:{booleanValue:matchMedia("(pointer:coarse)").matches}}},
+   updateTransforms:[{fieldPath:"at",setToServerValue:"REQUEST_TIME"}],currentDocument:{exists:false}}]})}).catch(()=>{});
+}catch(_){}}
+track("view");
+document.addEventListener("click",ev=>{const a=ev.target.closest("a[data-k]");if(a)track("click",a.dataset.k,a.closest(".sv")?"story":a.closest(".bar")?"bar":"chat")},true);
 next();
-bar.innerHTML=`<a href="${F[0].url}" target="_blank" rel="noopener">💸 Discounts</a>`+S.map(s=>`<a href="${s.url}" target="_blank" rel="noopener">${s.k}</a>`).join("");
+bar.innerHTML=`<a data-k="${F[0].k}" href="${F[0].url}" target="_blank" rel="noopener">💸 Discounts</a>`+S.map(s=>`<a data-k="${s.k}" href="${s.url}" target="_blank" rel="noopener">${s.k}</a>`).join("");
 // funny story of the day: changes every day (IST), cycles through all 7
 const MEMES=[
  {t:"Aaj tera bhi loss hua na saale?",b:"Chal koi na, kal phir se 😭",e:"💀",bg:"#5b0f14"},
@@ -172,11 +184,11 @@ setMeme(MI);
 const CTAS=["Get it for $9 →","Get it for $9 →","Naya account sirf $9 mein →"];
 // story viewer
 const SL=[...sv.querySelectorAll(".sl")],BR=[...sv.querySelectorAll(".bars b")],DUR=5000;let si=0,t0=0,raf=0;
-function show(i){if(i<0)i=0;if(i>=SL.length){closeS();return}si=i;scta.textContent=CTAS[i]||CTAS[0];SL.forEach((e,k)=>e.classList.toggle("on",k===i));BR.forEach((b,k)=>b.style.width=k<i?"100%":"0");t0=performance.now()}
+function show(i){if(i<0)i=0;if(i>=SL.length){closeS();return}si=i;const sk=i===2?"meme"+(MI+1):String(i+1);if(!SEEN.has(sk)){SEEN.add(sk);track("slide",sk)}scta.textContent=CTAS[i]||CTAS[0];SL.forEach((e,k)=>e.classList.toggle("on",k===i));BR.forEach((b,k)=>b.style.width=k<i?"100%":"0");t0=performance.now()}
 function loop(t){const p=Math.min(1,(t-t0)/DUR);BR[si].style.width=p*100+"%";if(p>=1)show(si+1);if(sv.classList.contains("on"))raf=requestAnimationFrame(loop)}
-function openS(){sv.classList.add("on");show(0);cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);ring1.classList.add("seen");ring2.classList.add("seen")}
+let SEEN=new Set();function openS(e){SEEN=new Set();track("story","",this===tip?"tip":"top");sv.classList.add("on");show(0);cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);ring1.classList.add("seen");ring2.classList.add("seen")}
 function closeS(){sv.classList.remove("on");cancelAnimationFrame(raf)}
-ring1.onclick=tip.onclick=openS;svx.onclick=closeS;tl.onclick=()=>show(si-1);tr.onclick=()=>show(si+1);
+ring1.onclick=tip.onclick=function(){openS.call(this)};svx.onclick=closeS;tl.onclick=()=>show(si-1);tr.onclick=()=>show(si+1);
 sv.onclick=e=>{if(e.target===sv)closeS()};addEventListener("keydown",e=>{if(!sv.classList.contains("on"))return;if(e.key==="Escape")closeS();if(e.key==="ArrowRight")show(si+1);if(e.key==="ArrowLeft")show(si-1)});
 const tick=()=>{const l=liveStatus();lv.textContent=l.live?"● LIVE NOW":"LIVE IN "+l.text};tick();setInterval(tick,1000);
 </script></body></html>
